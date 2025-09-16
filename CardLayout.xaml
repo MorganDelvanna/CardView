@@ -5,57 +5,57 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              mc:Ignorable="d" 
              d:DesignHeight="336" d:DesignWidth="192">
-    <Border BorderBrush="Black" BorderThickness="1">
-    <Grid Margin="5 5 5 5" Background="white">
+
+    <Grid Margin="5 5 5 5" Width="190" Height="336" Background="White">
         <Grid.Resources>
             <Style TargetType="TextBlock">
-                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontSize" Value="16" />
                 <Setter Property="FontWeight" Value="Bold" />
             </Style>
         </Grid.Resources>
         <Grid.ColumnDefinitions>
             <ColumnDefinition />
-            <ColumnDefinition />
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
+            <RowDefinition Height="76" />
             <RowDefinition />
             <RowDefinition />
             <RowDefinition />
-            <RowDefinition />
-            <RowDefinition />
-            <RowDefinition />
-            <RowDefinition Height="100" />
+            <RowDefinition Height="160" />
         </Grid.RowDefinitions>
-        
-        <Image Grid.Row="0" Grid.RowSpan="2" HorizontalAlignment="center" Height="72" VerticalAlignment="Center" Width="72" Source="C:\Users\bmcke\Documents\Visual Studio 2013\Projects\CardList\CardList\Images\LetterHead.png" />
-        
-        <Label Grid.Row="0" Grid.Column="1" Content="Expires" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontSize="12"/>
-        <TextBlock Grid.Row="1" Grid.Column="1" Name="ExpiryDate" HorizontalAlignment="Center" Text="2018" VerticalAlignment="Top" FontSize="24"/>
+        <Image Grid.Row="0" Grid.Column="0" HorizontalAlignment="center" Height="72" VerticalAlignment="Center" Width="72" Source="LetterHead.png" Margin="10,0,14,0" RenderTransformOrigin="0.555,0.775" />
 
-        <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Name="FirstName" HorizontalAlignment="Center" TextWrapping="Wrap" Text="TextBlock" VerticalAlignment="Center"/>
-        <TextBlock Grid.Row="3" Grid.ColumnSpan="2" Name="LastName" HorizontalAlignment="Center" TextWrapping="Wrap" Text="TextBlock" VerticalAlignment="Center"/>
-        <TextBlock Grid.Row="4" Grid.ColumnSpan="2" Name="CardNumber" HorizontalAlignment="Center" TextWrapping="Wrap" Text="TextBlock" VerticalAlignment="Center" />
-        
-        <Grid Grid.Row="5" Grid.ColumnSpan="2" HorizontalAlignment="Center" Height="20" VerticalAlignment="Top" Width="182" >
+
+        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Name="FirstName" HorizontalAlignment="Center" TextWrapping="Wrap" Text="TextBlock" VerticalAlignment="Center"/>
+        <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Name="LastName" HorizontalAlignment="Center" TextWrapping="Wrap" Text="TextBlock" VerticalAlignment="Center"/>
+        <TextBlock Grid.Row="3" Grid.ColumnSpan="2" Name="CardNumber" HorizontalAlignment="Center" TextWrapping="Wrap" Text="TextBlock" VerticalAlignment="Center" />
+
+        <Grid Grid.Row="5" Grid.ColumnSpan="2" VerticalAlignment="Top" Margin="10 0 0 0" >
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="40" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
             <Border BorderThickness="1" BorderBrush="Black" Grid.Column="0" Grid.Row="0" />
-            <Border BorderThickness="1" BorderBrush="Black" Grid.Column="1" Grid.Row="0" />
-            <Border BorderThickness="1" BorderBrush="Black" Grid.Column="2" Grid.Row="0" />
-            <Border BorderThickness="1" BorderBrush="Black" Grid.Column="3" Grid.Row="0" />
-            <Border BorderThickness="1" BorderBrush="Black" Grid.Column="4" Grid.Row="0" />
-            <TextBlock Grid.Column="0" HorizontalAlignment="Center" Name="Handgun" Text="H" />
-            <TextBlock Grid.Column="1" HorizontalAlignment="Center" Name="Action" Text="A" />
-            <TextBlock Grid.Column="2" HorizontalAlignment="Center" Name="Smallbore" Text="S"/>
-            <TextBlock Grid.Column="3" HorizontalAlignment="Center" Name="Rifle" Text="R" />
-            <TextBlock Grid.Column="4" HorizontalAlignment="Center" Name="Archery" Text="Ar" />
+            <Border BorderThickness="1" BorderBrush="Black" Grid.Column="0" Grid.Row="1" />
+            <Border BorderThickness="1" BorderBrush="Black" Grid.Column="0" Grid.Row="2" />
+            <Border BorderThickness="1" BorderBrush="Black" Grid.Column="0" Grid.Row="3" />
+            <Border BorderThickness="1" BorderBrush="Black" Grid.Column="0" Grid.Row="4" />
+            <Border BorderThickness="1" BorderBrush="Black" Grid.Column="0" Grid.Row="5" />
+            <TextBlock Grid.Column="0" Grid.Row="0" HorizontalAlignment="Center" Name="Handgun" Text="H" />
+            <TextBlock Grid.Column="0" Grid.Row="1" HorizontalAlignment="Center" Name="Action" Text="A" />
+            <TextBlock Grid.Column="0" Grid.Row="2" HorizontalAlignment="Center" Name="Smallbore" Text="S"/>
+            <TextBlock Grid.Column="0" Grid.Row="3" HorizontalAlignment="Center" Name="Rifle" Text="R" />
+            <TextBlock Grid.Column="0" Grid.Row="4" HorizontalAlignment="Center" Name="Archery" Text="Ar" />
+            <TextBlock Grid.Column="0" Grid.Row="5" HorizontalAlignment="Center" Name="ActionRO" Text="ARO" />
         </Grid>
-        <Image Grid.Row="7" Grid.ColumnSpan="2" Name="CardPicture" HorizontalAlignment="Center" Height="96" VerticalAlignment="Bottom"/>
+        <Image Grid.Row="4" Name="CardPicture" Height="117" VerticalAlignment="Top" Margin="60,5,24,0" Grid.ColumnSpan="2" />
     </Grid>
-    </Border>
 </UserControl>

@@ -35,11 +35,6 @@ namespace PFGA_Cards
             rowCount.Text = string.Format("{0} Cards", dataView.Count);
         }
 
-        private void Init(object sender, EventArgs e)
-        {
-            
-        }
-
         private void ButtonClicked(object sender, RoutedEventArgs e)
         {
             CardListEventArgs retvals = new CardListEventArgs(true);
@@ -50,11 +45,6 @@ namespace PFGA_Cards
             if (OnButtonClick != null)
                 OnButtonClick(this, retvals);
         }
-
-        
-        
-
-        
     }
 
     public class CardListEventArgs : EventArgs

@@ -5,8 +5,8 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       mc:Ignorable="d" 
       d:DesignHeight="336" d:DesignWidth="192">
-    <Border BorderThickness="1" BorderBrush="Black">
-    <StackPanel Background="White" Width="336" Height="192">
+    
+    <StackPanel  Width="336" Height="192">
             <StackPanel.LayoutTransform>
                 <RotateTransform Angle="90" />
             </StackPanel.LayoutTransform>
@@ -34,5 +34,4 @@
         <TextBlock>-Give a statement to the police officer</TextBlock>
         <TextBlock>-Call a member of the executive</TextBlock>
     </StackPanel>
-    </Border>
 </UserControl>

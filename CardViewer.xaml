@@ -28,13 +28,15 @@
                                 </Grid.RowDefinitions>
                                 <ToolBar ToolBarTray.IsLocked="True" KeyboardNavigation.TabNavigation="Continue">
                                     <Button Click="Print_Click" Content="Print"  />
-                                    <Separator />
+                                    <Separator  Margin="5,0" />
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <RadioButton Margin="10,0,0,0" IsChecked="True" Content="Card Front" Checked="CardFront_Checked" />
                                         <RadioButton Margin="10,0,0,0" Content="Card Back" Checked="CardBack_Checked" />
                                         <RadioButton Margin="10,0,0,0" Content="Two-Sided" Checked="CardBoth_Checked" />
                                     </StackPanel>
-                                    <Separator />
+                                    <Separator Margin="5,0" />
+                                    <CheckBox Content="Show Pending" Height="22" VerticalAlignment="Top" IsChecked="True" Checked="Pending_Checked" Unchecked="Pending_Checked"/>
+                                    <Separator Margin="5,0" />
                                     <Button Command="DocumentViewer.FitToMaxPagesAcrossCommand"
                                           CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
                                           CommandParameter="1"
@@ -43,6 +45,8 @@
                                           CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
                                           CommandParameter="2"
                                           Content="Two Pages" />
+                                    <Separator Margin="5,0" />
+                                    <Button HorizontalAlignment="Right" Click="Cancel_Click" Content="Cancel" />                                   
                                 </ToolBar>
 
                                 <ScrollViewer Grid.Row="1"
@@ -56,9 +60,7 @@
                                             <GradientStop Color="{DynamicResource ControlMediumColor}" Offset="1" />
                                         </LinearGradientBrush>
                                     </ScrollViewer.Background>
-                                </ScrollViewer>
-
-                               
+                                </ScrollViewer>                               
                             </Grid>
                         </Border>
                     </ControlTemplate>

@@ -22,13 +22,13 @@ namespace PFGA_Cards
     {
         public CardLayout()
         {
-            
+
         }
+
         public CardLayout(Card card)
         {
             InitializeComponent();
 
-            this.ExpiryDate.Text = card.Expires;
             this.FirstName.Text = card.FirstName;
             this.LastName.Text = card.LastName;
             this.CardNumber.Text = card.CardNumber;
@@ -37,6 +37,7 @@ namespace PFGA_Cards
             this.Smallbore.Text = card.Smallbore;
             this.Rifle.Text = card.Rifle;
             this.Archery.Text = card.Archery;
+            this.ActionRO.Text = card.ActionRO;
             this.CardPicture.Source = card.Picture;
 
         }

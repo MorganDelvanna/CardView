@@ -15,7 +15,9 @@ namespace PFGA_Cards
         public string Smallbore { get; set; }
         public string Rifle { get; set; }
         public string Action { get; set; }
+        public string ActionRO { get; set; }
         public string Expires { get; set; }
+        public int MembershipTypeId { get; set; }
         public BitmapImage Picture { get; set; }
     }
 }

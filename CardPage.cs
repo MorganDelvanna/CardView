@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows;
@@ -23,9 +19,9 @@ namespace PFGA_Cards
         private const double LABEL_HEIGHT = 432; //3.5" x 96
 
         private const double SIDE_MARGIN = 48; //0.5" x 96
-        private const double TOP_MARGIN = 72; //0.75" x 96
+        private const double TOP_MARGIN = 66; //0.75" x 96
         private const double HORIZONTAL_GAP = 0; //0.13" x 96
-        private const double VERTICAL_GAP = 0; //0.0" x 96
+        private const double VERTICAL_GAP = -26; //0.0" x 96
 
         private const double LABELS_PER_SHEET = 10; //2 columns of 5 labels
 
@@ -42,18 +38,28 @@ namespace PFGA_Cards
             return page;
         }
 
-        public FixedDocument CreateFrontPage(DataTable data)
+        public FixedDocument CreateFrontPage(DataTable dataIn, bool showPending)
         {
+            
             //Create new document
             FixedDocument doc = new FixedDocument();
             //Set page size
             doc.DocumentPaginator.PageSize = new Size(PAPER_SIZE_WIDTH, PAPER_SIZE_HEIGHT);
 
             Card card = new Card();
-            CardLayout label = new CardLayout();
+            UIElement label = new UIElement();
 
             //Number of records
-            double count = (double)data.Rows.Count;
+            DataRow[] data;
+            if (showPending)
+            {
+                data = dataIn.Select();
+            } else
+            {
+                data = dataIn.Select("[MembershipTypeId] <> 13");
+            }
+
+            double count = (double)data.Length;
 
             if (count > 0)
             {
@@ -63,7 +69,7 @@ namespace PFGA_Cards
                 int dataIndex = 0;
                 int currentColumn = 0;
                 int currentRow = 0;
-
+                
                 for (int i = 0; i < pageCount; i++)
                 {
                     //Create page
@@ -94,19 +100,31 @@ namespace PFGA_Cards
                         if (dataIndex < count)
                         {
                             //Get data from DataTable
-                            card.FirstName = nullOrString(data.Rows[dataIndex]["FirstName"]);
-                            card.LastName = nullOrString(data.Rows[dataIndex]["LastName"]);
-                            card.CardNumber = nullOrString(data.Rows[dataIndex]["Card"]);
-                            card.Archery = nullOrString(data.Rows[dataIndex]["Archery"]);
-                            card.Handgun = nullOrString(data.Rows[dataIndex]["Handgun"]);
-                            card.Action = nullOrString(data.Rows[dataIndex]["Action"]);
-                            card.Smallbore = nullOrString(data.Rows[dataIndex]["Smallbore"]);
-                            card.Rifle = nullOrString(data.Rows[dataIndex]["Rifle"]);
-                            card.Expires = nullOrString(data.Rows[dataIndex]["Expires"]);
-                            card.Picture = LoadImage(data.Rows[dataIndex]["Picture"]);
+                            card.FirstName = nullOrString(data[dataIndex]["FirstName"]);
+                            card.LastName = nullOrString(data[dataIndex]["LastName"]);
+                            card.CardNumber = nullOrString(data[dataIndex]["Card"]);
+                            card.Archery = nullOrString(data[dataIndex]["Archery"]);
+                            card.Handgun = nullOrString(data[dataIndex]["Handgun"]);
+                            card.Action = nullOrString(data[dataIndex]["Action"]);
+                            card.Smallbore = nullOrString(data[dataIndex]["Smallbore"]);
+                            card.Rifle = nullOrString(data[dataIndex]["Rifle"]);
+                            card.ActionRO = nullOrString(data[dataIndex]["ActionRO"]);
+                            card.Expires = nullOrString(data[dataIndex]["Expires"]);
+                            card.MembershipTypeId = int.Parse(data[dataIndex]["MembershipTypeId"].ToString());
+                            card.Picture = LoadImage(data[dataIndex]["Picture"]);
 
-                            //Create individual label
-                            label = new CardLayout(card);
+                            //Create individual 
+                            switch (card.MembershipTypeId) {
+                                case 15:
+                                    label = new CardLayoutArchery(card);
+                                    break;
+                                case 13: // Pending
+                                    label = new CardLayout(card);
+                                    break;
+                                default:
+                                    label = new CardLayout(card);
+                                    break;
+                            }
 
                             //Set label location
                             if (currentColumn == 0)
@@ -115,15 +133,15 @@ namespace PFGA_Cards
                             }
                             else
                             {
-                                FixedPage.SetLeft(label, SIDE_MARGIN + LABEL_WIDTH * currentColumn + HORIZONTAL_GAP * currentColumn);
+                                FixedPage.SetLeft(label, SIDE_MARGIN + (LABEL_WIDTH * currentColumn));
                             }
                             if (currentRow == 0)
                             {
-                                FixedPage.SetTop(label, TOP_MARGIN + currentRow * LABEL_HEIGHT);
+                                FixedPage.SetTop(label, TOP_MARGIN + (currentRow * LABEL_HEIGHT));
                             }
                             else
                             {
-                                FixedPage.SetTop(label, VERTICAL_GAP + currentRow * LABEL_HEIGHT);
+                                FixedPage.SetTop(label, VERTICAL_GAP + (currentRow * LABEL_HEIGHT));
                             }
                             
 
@@ -226,7 +244,7 @@ namespace PFGA_Cards
             return fixedPage;
         }
 
-        public FixedDocument CreateTwoSided(DataTable data)
+        public FixedDocument CreateTwoSided(DataTable dataIn, bool showPending)
         {
             //Create new document
             FixedDocument doc = new FixedDocument();
@@ -234,10 +252,19 @@ namespace PFGA_Cards
             doc.DocumentPaginator.PageSize = new Size(PAPER_SIZE_WIDTH, PAPER_SIZE_HEIGHT);
 
             Card card = new Card();
-            CardLayout Front = new CardLayout();
+            UIElement Front = new UIElement();
 
             //Number of records
-            double count = (double)data.Rows.Count;
+            DataRow[] data;
+            if (showPending)
+            {
+                data = dataIn.Select();
+            }
+            else
+            {
+                data = dataIn.Select("[MembershipTypeId] <> 13");
+            }
+            double count = (double)data.Length;
 
             if (count > 0)
             {
@@ -280,19 +307,32 @@ namespace PFGA_Cards
                         if (dataIndex < count)
                         {
                             //Get data from DataTable
-                            card.FirstName = nullOrString(data.Rows[dataIndex]["FirstName"]);
-                            card.LastName = nullOrString(data.Rows[dataIndex]["LastName"]);
-                            card.CardNumber = nullOrString(data.Rows[dataIndex]["Card"]);
-                            card.Archery = nullOrString(data.Rows[dataIndex]["Archery"]);
-                            card.Handgun = nullOrString(data.Rows[dataIndex]["Handgun"]);
-                            card.Action = nullOrString(data.Rows[dataIndex]["Action"]);
-                            card.Smallbore = nullOrString(data.Rows[dataIndex]["Smallbore"]);
-                            card.Rifle = nullOrString(data.Rows[dataIndex]["Rifle"]);
-                            card.Expires = nullOrString(data.Rows[dataIndex]["Expires"]);
-                            card.Picture = LoadImage(data.Rows[dataIndex]["Picture"]);
+                            card.FirstName = nullOrString(data[dataIndex]["FirstName"]);
+                            card.LastName = nullOrString(data[dataIndex]["LastName"]);
+                            card.CardNumber = nullOrString(data[dataIndex]["Card"]);
+                            card.Archery = nullOrString(data[dataIndex]["Archery"]);
+                            card.Handgun = nullOrString(data[dataIndex]["Handgun"]);
+                            card.Action = nullOrString(data[dataIndex]["Action"]);
+                            card.Smallbore = nullOrString(data[dataIndex]["Smallbore"]);
+                            card.Rifle = nullOrString(data[dataIndex]["Rifle"]);
+                            card.ActionRO = nullOrString(data[dataIndex]["ActionRO"]);
+                            card.Expires = nullOrString(data[dataIndex]["Expires"]);
+                            card.MembershipTypeId = int.Parse(data[dataIndex]["MembershipTypeId"].ToString());
+                            card.Picture = LoadImage(data[dataIndex]["Picture"]);
 
                             //Create individual label
-                            Front = new CardLayout(card);
+                            switch (card.MembershipTypeId)
+                            {
+                                case 15:
+                                    Front = new CardLayoutArchery(card);
+                                    break;
+                                case 13:
+                                    Front = new CardLayout(card);
+                                    break;
+                                default:
+                                    Front = new CardLayout(card);
+                                    break;
+                            }
 
                             //Set label location
                             if (currentColumn == 0)
@@ -337,14 +377,20 @@ namespace PFGA_Cards
 
         private static BitmapImage LoadImage(object imageData)
         {
-            if (imageData == null || imageData == DBNull.Value) 
-                return null;
+            byte[] imageArray;
+            String filename = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "default-user-avatar.png");
 
-            byte[] imageArray = (byte[])imageData;
+            if (imageData == null || imageData == DBNull.Value)
+            {
+                imageArray = File.ReadAllBytes(filename);
+            } else
+            {
+                imageArray = (byte[])imageData;
+            }
 
             if (imageArray.Length == 0)
-                imageArray = GetPendingImage();
-            
+                imageArray = File.ReadAllBytes(filename);
+
             var image = new BitmapImage();
             using (var mem = new MemoryStream(imageArray))
             {
