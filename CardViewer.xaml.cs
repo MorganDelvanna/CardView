@@ -39,23 +39,43 @@ namespace PFGA_Cards
         private void Print_Click(object sender, RoutedEventArgs e)
         {
             CardViewerEventArgs retvals = new CardViewerEventArgs(true);
+            string printStage = "starting";
+            string printerName = "unknown";
 
             try { 
+                ErrorLogger.Log("Card print requested.", null, false);
+
                 // get a print dialog, defaulted to default printer and default printer's preferences.
+                printStage = "getting the default printer";
                 PrintDialog printDialog = new PrintDialog();
                 printDialog.PrintQueue = LocalPrintServer.GetDefaultPrintQueue();
+                if (printDialog.PrintQueue == null)
+                {
+                    throw new InvalidOperationException("No default printer was available.");
+                }
+
+                printerName = printDialog.PrintQueue.Name;
+                ErrorLogger.Log(String.Format("Default printer selected: {0}; offline: {1}; print ticket: {2}.",
+                    printerName, printDialog.PrintQueue.IsOffline, printDialog.PrintQueue.DefaultPrintTicket), null, false);
                 printDialog.PrintTicket = printDialog.PrintQueue.DefaultPrintTicket;
                 printDialog.UserPageRangeEnabled = true;
                 printDialog.CurrentPageEnabled = true;
                 printDialog.PrintTicket.PageOrientation = PageOrientation.Landscape;
 
+                printStage = "showing the print dialog";
                 if (printDialog.ShowDialog() == true)
                 {
+                    ErrorLogger.Log(String.Format("Print dialog confirmed for printer {0}. Page range selection: {1}.",
+                        printerName, printDialog.PageRangeSelection), null, false);
+
                     // set the print ticket for the document sequence and write it to the printer.
+                    printStage = "creating the document paginator";
                     DocumentPaginator paginator = this.documentViewer1.Document.DocumentPaginator;
 
                     if (printDialog.PageRangeSelection == PageRangeSelection.UserPages)
                     {
+                        ErrorLogger.Log(String.Format("Printing user page range {0}-{1}.",
+                            printDialog.PageRange.PageFrom, printDialog.PageRange.PageTo), null, false);
                         paginator = new PageRangeDocumentPaginator(
                                          this.documentViewer1.Document.DocumentPaginator,
                                          printDialog.PageRange);
@@ -63,9 +83,19 @@ namespace PFGA_Cards
                     else if (printDialog.PageRangeSelection == PageRangeSelection.CurrentPage)
                     {
                         PageRange range = new PageRange(this.documentViewer1.MasterPageNumber);
+                        ErrorLogger.Log(String.Format("Printing current page {0}.",
+                            this.documentViewer1.MasterPageNumber), null, false);
                         paginator = new PageRangeDocumentPaginator(this.documentViewer1.Document.DocumentPaginator, range);
                     }
+
+                    printStage = "sending the document to the printer";
                     printDialog.PrintDocument(paginator, "PFGA Membership Cards");
+                    ErrorLogger.Log(String.Format("Card print submitted successfully to printer {0}.", printerName), null, false);
+                }
+                else
+                {
+                    ErrorLogger.Log(String.Format("Card print canceled from the print dialog for printer {0}.",
+                        printerName), null, false);
                 }
 
                 if (OnButtonClick != null)
@@ -73,7 +103,8 @@ namespace PFGA_Cards
             }
             catch (Exception ex)
             {
-                ErrorLogger.Log("Error trying to print cards", ex, true);
+                ErrorLogger.Log(String.Format("Error trying to print cards during {0}. Printer: {1}.",
+                    printStage, printerName), ex, true);
             }
         }
 
